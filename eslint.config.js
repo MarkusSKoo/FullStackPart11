@@ -15,13 +15,13 @@ module.exports = [
   },
   js.configs.recommended,
   {
-    files: ['app.js'],
     languageOptions: {
       ecmaVersion: 2018,
       sourceType: 'commonjs',
       globals: {
         ...globals.node
-      }
+      },
+      ecmaVersion: 'latest',
     },
     rules: {
       'indent': ['error', 2],

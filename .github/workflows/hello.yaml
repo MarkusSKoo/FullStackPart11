@@ -13,9 +13,6 @@ jobs:
         run: |
           echo "Hello World!"
 
-  date:
-    runs-on: ubuntu-latest
-    steps:
-      -name: print date
-      run: |
-        date
+      - name: print date
+        run: |
+          date

@@ -15,7 +15,7 @@ jobs:
           node-version: "24"
       - name: Install dependencies
         run: npm install
-      - name: Check simple_deployment_pipeline
+      - name: Check style
         run: npm run eslint
       - name: Run tests
         run: npm run test

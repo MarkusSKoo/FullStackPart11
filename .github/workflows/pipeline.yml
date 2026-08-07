@@ -34,4 +34,5 @@ jobs:
           path: playwright-report/
           retention-days: 30
       - name: Trigger deployment
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: curl ${{ secrets.DEPLOY_SECRET }}

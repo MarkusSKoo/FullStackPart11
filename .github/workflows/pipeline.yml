@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-  pull_requests:
+  pull_request:
     branches: [main]
     types: [opened, synchronize]
 
@@ -34,4 +34,5 @@ jobs:
           path: playwright-report/
           retention-days: 30
       - name: Trigger deployment
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: curl ${{ secrets.DEPLOY_SECRET }}

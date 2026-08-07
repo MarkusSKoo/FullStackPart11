@@ -46,7 +46,8 @@ jobs:
           status: ${{ job.status }}
           title: Deployment pipeline
           description: |
-            Commit: ${{ github.event.head_commit.message }}
+            Commit message: ${{ github.event.head_commit.message }}
+            Commit SHA: ${{ github.sha }}
 
   tag_release:
     needs: [simple_deployment_pipeline]

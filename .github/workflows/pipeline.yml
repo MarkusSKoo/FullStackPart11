@@ -38,6 +38,16 @@ jobs:
           && github.ref == 'refs/heads/main'
           && !contains(join(github.event.commits.*.message, ' '), '#skip') }}
         run: curl ${{ secrets.DEPLOY_SECRET }}
+      - name: Actions Status Discord
+        uses: sarisia/actions-status-discord@v1.16.0
+        if: always()
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: ${{ job.status }}
+          title: Deployment pipeline
+          description: |
+            Commit message: ${{ github.event.head_commit.message }}
+            Commit SHA: ${{ github.sha }}
 
   tag_release:
     needs: [simple_deployment_pipeline]

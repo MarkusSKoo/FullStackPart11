@@ -15,3 +15,7 @@ Start by running `npm install` inside the project folder
 ## Deployment
 
 Deployed app can be found here: [Full Stack Part 11](https://fullstackpart11.onrender.com)
+
+## Repository for exercise 21
+
+[Bloglist app repository](https://github.com/MarkusSKoo/Bloglist-CICD)
